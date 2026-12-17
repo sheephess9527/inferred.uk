@@ -65,7 +65,9 @@ function wrapLines(value, maxChars, maxLines) {
 function shareCardSvg({ eyebrow, title, summary, accent = '#8B2E2E' }) {
   const safeEyebrow = escapeXml(eyebrow);
   const safeTitle = escapeXml(truncate(title, 32));
-  const summaryLines = wrapLines(summary, 34, 3).map(escapeXml);
+  // 1200 宽、左右各 80/40 的内边距，34px 全角字号一行最多排 31 字；
+  // 34 字会越过画布右缘被裁掉，改 31 保证整行落在边框内。
+  const summaryLines = wrapLines(summary, 31, 3).map(escapeXml);
 
   const summarySvg = summaryLines
     .map(
